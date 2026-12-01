@@ -1,6 +1,7 @@
 ### IntelliJ IDEA ###
 out/
 inp/
+.idea/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
