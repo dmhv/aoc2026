@@ -4,7 +4,7 @@ fun main() {
     for (v in vs) freqs[v] = (freqs[v] ?: 0)  + 1
 
     freqs.keys
-        .sortedByDescending { -freqs.getOrDefault(it, 0) }
+        .sortedBy { freqs[it] }
         .take(3)
         .reduce { acc, i -> acc * i }
         .println()
