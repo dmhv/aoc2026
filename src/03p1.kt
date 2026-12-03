@@ -13,13 +13,16 @@ fun main() {
     val maxCol = trees.maxBy { it.second }.second
     println("Max tree indices: $maxRow, $maxCol")
 
+    // Iterating over each tree and treating it as a potential top-left corner of a square,
+    // then checking if all other corners also have trees
     var squares = 0
     for (squareSize in 1..min(maxRow, maxCol)) {
         for ((top, left) in trees) {
-            if (!trees.contains(Pair(top, left + squareSize))) continue
-            if (!trees.contains(Pair(top + squareSize, left))) continue
-            if (!trees.contains(Pair(top + squareSize, left + squareSize))) continue
-            squares++
+            if (
+                (trees.contains(Pair(top, left + squareSize))) &&  // top-right
+                (trees.contains(Pair(top + squareSize, left))) &&  // bottom-left
+                (trees.contains(Pair(top + squareSize, left + squareSize))) // bottom-right
+            ) squares++
         }
     }
     println("Found $squares squares")

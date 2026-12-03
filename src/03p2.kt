@@ -18,10 +18,11 @@ fun main() {
     for (r in 0..min(maxRow, maxCol)) {
         for (squareSize in 1..min(maxRow, maxCol)) {
             for ((top, left) in trees) {
-                if (!trees.contains(Pair(top + r, left + squareSize))) continue
-                if (!trees.contains(Pair(top + squareSize, left - r))) continue
-                if (!trees.contains(Pair(top + squareSize + r, left + squareSize - r))) continue
-                squares++
+                if (
+                    (trees.contains(Pair(top + r, left + squareSize))) &&  // top-right
+                    (trees.contains(Pair(top + squareSize, left - r))) &&  // bottom-left
+                    (trees.contains(Pair(top + squareSize + r, left + squareSize - r))) // bottom-right
+                ) squares++
             }
         }
     }
