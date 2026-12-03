@@ -23,7 +23,7 @@ fun main() {
                     (top + squareSize + r > maxRow) ||
                     (left + squareSize > maxCol)
                 ) continue
-                if (
+                if (  // .containsAll is actually slower here
                     (trees.contains(Pair(top + r, left + squareSize))) &&  // top-right
                     (trees.contains(Pair(top + squareSize, left - r))) &&  // bottom-left
                     (trees.contains(Pair(top + squareSize + r, left + squareSize - r))) // bottom-right
