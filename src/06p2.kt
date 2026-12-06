@@ -87,6 +87,9 @@ private fun createAdjacencyMap(lines: List<String>): Map<Int, Set<Int>> {
         val (from, toList) = it.split("-")
         var intFrom = from.toInt() - 1
         if (intFrom == 2025) intFrom = 1680
+        // At least in my task, it was a 41x41 grid, so 1681 elements.
+        // It appears that the last element was changed to 2026 to fit the year,
+        // thus I am undoing that here (and obviously adjusting for 0-indexing).
 
         for (to in toList.split(",")) {
             var intTo = to.toInt() - 1
